@@ -177,8 +177,7 @@ int main() {
     while (n--) {
         string s;
         cin >> s;
-        if (s.size() == 5)
-            cout << 3 << '\n';
+        if (s.size() == 5) cout << 3 << '\n';
         else {
             bool one = false;
             for (char& i : s) {
@@ -276,10 +275,8 @@ signed main() {
     string s;
     while (cin >> s) {
         for (char& i : s) {
-            if ('A' <= i && i <= 'Z')
-                cout << M.at(i);
-            else
-                cout << i;
+            if ('A' <= i && i <= 'Z') cout << M.at(i);
+            else cout << i;
         }
         cout << '\n';
     }
@@ -372,10 +369,8 @@ int main() {
         int age = y - Y;
         if (m < M || (m == M && d < D)) age--;
 
-        if (age > 130)
-            cout << "Check birth date\n";
-        else
-            cout << age << '\n';
+        if (age > 130) cout << "Check birth date\n";
+        else cout << age << '\n';
     }
 }
 ```
@@ -471,8 +466,7 @@ int sol(int a, int b) {
             ans++;
             c = 1;
         }
-        else
-            c = 0;
+        else c = 0;
         a /= 10;
         b /= 10;
     }
@@ -564,10 +558,8 @@ signed main() {
 
         if (cnt != 0) cout << '\n';
 
-        if (r == 0)
-            cout << "This expansion terminates.\n";
-        else
-            cout << "The last " << i - pos[r] << " digits repeat forever.\n";
+        if (r == 0) cout << "This expansion terminates.\n";
+        else cout << "The last " << i - pos[r] << " digits repeat forever.\n";
     }
 }
 ```
@@ -645,10 +637,8 @@ int main() {
             }
         }
 
-        if (cnt_p == 0)
-            cout << "No estimate for this data set.\n";
-        else
-            cout << fixed << setprecision(6) << sqrt(6.0 * cnt_all / cnt_p) << '\n';
+        if (cnt_p == 0) cout << "No estimate for this data set.\n";
+        else cout << fixed << setprecision(6) << sqrt(6.0 * cnt_all / cnt_p) << '\n';
     }
 }
 ```
@@ -907,10 +897,8 @@ signed main() {
 
         for (int i = 0; i < n; ++i) {
             for (int j = 0; j < m; ++j) {
-                if (g[i][j] == '*')
-                    cout << '*';
-                else
-                    cout << f(i, j);
+                if (g[i][j] == '*') cout << '*';
+                else cout << f(i, j);
             }
             cout << '\n';
         }
@@ -923,19 +911,208 @@ signed main() {
 
 > [UVa10010](https://onlinejudge.org/external/100/10010.pdf)、[ZeroJudge n736](https://zerojudge.tw/ShowProblem?problemid=n736)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+const int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1},
+          dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int m, n, t;
+        cin >> m >> n;
+        vector<vector<char>> v(m, vector<char>(n));
+        for (auto& i : v)
+            for (char& j : i) {
+                cin >> j;
+                j = tolower(j);
+            }
+
+        cin >> t;
+        while (t--) {
+            string w;
+            cin >> w;
+
+            for (char& i : w) i = tolower(i);
+
+            bool found = false;
+            for (int x = 0; x < m && !found; ++x) {
+                for (int y = 0; y < n && !found; ++y) {
+                    if (v[x][y] == w[0]) {
+                        for (int d = 0; d < 8; ++d) {
+                            int nx = x, ny = y, idx;
+                            for (idx = 1; idx < w.size(); ++idx) {
+                                nx += dx[d];
+                                ny += dy[d];
+
+                                if (nx < 0 || nx >= m || ny < 0 || ny >= n) break;
+                                if (v[nx][ny] != w[idx]) break;
+                            }
+
+                            if (idx == w.size()) {
+                                cout << x + 1 << ' ' << y + 1 << '\n';
+                                found = true;
+                                break;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        if (T) cout << '\n';
+    }
+}
+```
+
 ### LC-Display
 
 > [UVa00706](https://onlinejudge.org/external/7/706.pdf)、[ZeroJudge c135](https://zerojudge.tw/ShowProblem?problemid=c135)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const int SEG[10][7] = {{1, 1, 1, 0, 1, 1, 1},
+    {0, 0, 1, 0, 0, 1, 0},
+    {1, 0, 1, 1, 1, 0, 1},
+    {1, 0, 1, 1, 0, 1, 1},
+    {0, 1, 1, 1, 0, 1, 0},
+    {1, 1, 0, 1, 0, 1, 1},
+    {1, 1, 0, 1, 1, 1, 1},
+    {1, 0, 1, 0, 0, 1, 0},
+    {1, 1, 1, 1, 1, 1, 1},
+    {1, 1, 1, 1, 0, 1, 1}};
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int s;
+    string n;
+    while (cin >> s >> n && s != 0) {
+        for (int r = 0; r < 2 * s + 3; r++) {
+            for (int i = 0; i < n.size(); i++) {
+                int d = n[i] - '0';
+
+                if (i > 0) cout << ' ';
+
+                if (r % (s + 1) == 0) {
+                    // Horizontal
+                    int k = r / (s + 1) * 3;
+
+                    cout << ' '
+                         << string(s, SEG[d][k] ? '-' : ' ')
+                         << ' ';
+                }
+                else {
+                    // Vertical
+                    int k = r < s + 1 ? 1 : 4;
+
+                    cout << (SEG[d][k] ? '|' : ' ')
+                         << string(s, ' ')
+                         << (SEG[d][k + 1] ? '|' : ' ');
+                }
+            }
+            cout << '\n';
+        }
+        cout << '\n';
+    }
+}
+```
+
 ### Not That Kind of Graph
 
 > [UVa10800](https://onlinejudge.org/external/108/10800.pdf)、[ZeroJudge e633](https://zerojudge.tw/ShowProblem?problemid=e633)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    for (int i = 1; i <= N; ++i) {
+        cout << "Case #" << i << ":\n";
+
+        string s;
+        cin >> s;
+        int n = s.size();
+        vector<int> v(n);
+
+        int h = 0;
+
+        for (int j = 0; j < n; ++j) {
+            if (s[j] == 'R') --h;
+            v[j] = (s[j] == 'C' ? h - 1 : h);
+            if (s[j] == 'F') ++h;
+        }
+
+        int mx = *max_element(v.begin(), v.end()),
+            mn = *min_element(v.begin(), v.end());
+
+        for (int r = mn; r <= mx; ++r) {
+            string ans = "| ";
+
+            for (int j = 0; j < n; ++j) {
+                if (v[j] != r) ans += ' ';
+                else if (s[j] == 'R') ans += '/';
+                else if (s[j] == 'F') ans += '\\';
+                else ans += '_';
+            }
+
+            cout << ans << '\n';
+        }
+
+        cout << '+' << string(n + 2, '-') << "\n\n";
+    }
+}
+```
 
 ## 規則模擬
 
 ### Reverse and Add
 
 > [UVa10018](https://onlinejudge.org/external/100/10018.pdf)、[ZeroJudge c015](https://zerojudge.tw/ShowProblem?problemid=c015)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+int rev(int n) {
+    int ans = 0;
+    while (n) {
+        ans = ans * 10 + n % 10;
+        n /= 10;
+    }
+    return ans;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    while (N--) {
+        int n, r, cnt = 1;
+        cin >> n;
+        n += rev(n);
+        while ((r = rev(n)) != n) {
+            ++cnt;
+            n += r;
+        }
+        cout << cnt << ' ' << r << '\n';
+    }
+}
+```
 
 ### Die Game
 
