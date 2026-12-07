@@ -13,7 +13,7 @@ tags:
   - CPE
   - C++
   - Python
-math: false
+math: true
 mermaid: false
 hide: true
 date: 2026-11-11 14:00:44
@@ -1118,13 +1118,155 @@ signed main() {
 
 > [UVa10409](https://onlinejudge.org/external/104/10409.pdf)、[ZeroJudge e516](https://zerojudge.tw/ShowProblem?problemid=e516)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    while (cin >> T && T != 0) {
+        tuple<int, int, int> d = {1, 2, 3};
+        auto& [t, n, w] = d;
+
+        while (T--) {
+            string op;
+            cin >> op;
+
+            if (op == "north") d = {7 - n, t, w};
+            else if (op == "west") d = {7 - w, n, t};
+            else if (op == "east") d = {w, n, 7 - t};
+            else d = {n, 7 - t, w};
+        }
+
+        cout << t << '\n';
+    }
+}
+
+/*
+        2           north
+    3   1   4   6   mid (west, top, east, bottom)
+        5           south
+        6           bottom
+*/
+```
+
 ### Credit Check
 
 > [UVa11743](https://onlinejudge.org/external/117/11743.pdf)、[ZeroJudge a159](https://zerojudge.tw/ShowProblem?problemid=a159)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+int f(int n) {
+    n *= 2;
+    return n / 10 + n % 10;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    cin.ignore();
+
+    while (N--) {
+        string s;
+        getline(cin, s);
+        int sum = 0;
+        bool flag = true;
+
+        for (char c : s) {
+            if (c == ' ') continue;
+            if (flag) {
+                flag = false;
+                sum += f(c - '0');
+            }
+            else {
+                flag = true;
+                sum += c - '0';
+            }
+        }
+
+        cout << ((sum % 10 == 0) ? "Valid" : "Invalid") << '\n';
+    }
+}
+```
+
 ### Contest Scoreboard
 
 > [UVa10258](https://onlinejudge.org/external/102/10258.pdf)、[ZeroJudge n781](https://zerojudge.tw/ShowProblem?problemid=n781)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+struct Con {
+    int id;
+    int solved = 0;
+    int penalty = 0;
+    bool joined = false;
+
+    int wa[10] = {};
+    bool ac[10] = {};
+};
+
+bool cmp(const Con& a, const Con& b) {
+    if (a.solved != b.solved) return a.solved > b.solved;
+    if (a.penalty != b.penalty) return a.penalty < b.penalty;
+    return a.id < b.id;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    cin.ignore();
+    cin.ignore();
+
+    while (N--) {
+        vector<Con> player(101);
+        string s;
+
+        while (getline(cin, s) && !s.empty()) {
+            stringstream ss(s);
+            int c, p, t;
+            char res;
+
+            ss >> c >> p >> t >> res;
+
+            player[c].id = c;
+            player[c].joined = true;
+
+            if (player[c].ac[p]) continue; // already AC
+
+            if (res == 'I') {
+                ++player[c].wa[p];
+            }
+            else if (res == 'C') {
+                player[c].ac[p] = true;
+                ++player[c].solved;
+                player[c].penalty += t + player[c].wa[p] * 20;
+            }
+        }
+
+        vector<Con> rk;
+        for (int i = 1; i <= 100; ++i)
+            if (player[i].joined)
+                rk.emplace_back(player[i]);
+
+        sort(rk.begin(), rk.end(), cmp);
+
+        for (const auto& i : rk) cout << i.id << ' ' << i.solved << ' ' << i.penalty << '\n';
+        cout << '\n';
+    }
+}
+```
 
 ## 正暴窮舉
 
@@ -1132,17 +1274,253 @@ signed main() {
 
 > [UVa00478](https://onlinejudge.org/external/4/478.pdf)、[ZeroJudge d094](https://zerojudge.tw/ShowProblem?problemid=d094)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+const double EPS = 1e-9;
+
+vector<char> shape;
+vector<vector<double>> len;
+
+double cross(double ax, double ay,
+             double bx, double by,
+             double px, double py) {
+    return (bx - ax) * (py - ay) - (by - ay) * (px - ax);
+}
+
+bool inside(int j, const pair<double, double>& pt) {
+    const auto& v = len[j];
+    const auto& [x, y] = pt;
+
+    if (shape[j] == 'r') {
+        return v[0] < x && x < v[2] && v[3] < y && y < v[1];
+    }
+    else if (shape[j] == 'c') {
+        double dx = x - v[0],
+               dy = y - v[1],
+               r = v[2];
+
+        return dx * dx + dy * dy < r * r;
+    }
+    else if (shape[j] == 't') {
+        double d1 = cross(v[0], v[1], v[2], v[3], x, y),
+               d2 = cross(v[2], v[3], v[4], v[5], x, y),
+               d3 = cross(v[4], v[5], v[0], v[1], x, y);
+
+        return (d1 > EPS && d2 > EPS && d3 > EPS) || (d1 < -EPS && d2 < -EPS && d3 < -EPS);
+    }
+
+    return false;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    string s;
+    while (getline(cin, s) && s != "*") {
+        char tmps;
+        vector<double> tmpl;
+        stringstream ss(s);
+
+        ss >> tmps;
+        shape.emplace_back(tmps);
+
+        double tmpll;
+        while (ss >> tmpll) tmpl.emplace_back(tmpll);
+        len.emplace_back(tmpl);
+    }
+
+    for (int i = 1;; ++i) {
+        pair<double, double> pt;
+        cin >> pt.first >> pt.second;
+
+        if (pt == make_pair(9999.9, 9999.9)) break;
+
+        bool in = false;
+        for (int j = 0; j < shape.size(); ++j)
+            if (inside(j, pt)) {
+                in = true;
+                cout << "Point " << i << " is contained in figure " << j + 1 << '\n';
+            }
+
+        if (!in) cout << "Point " << i << " is not contained in any figure\n";
+    }
+}
+```
+
 ### Blocks
 
 > [UVa10365](https://onlinejudge.org/external/103/10365.pdf)、[ZeroJudge r579](https://zerojudge.tw/ShowProblem?problemid=r579)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+#define INF INT_MAX
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    while (N--) {
+        int n, ans = INF;
+        cin >> n;
+
+        for (int i = 1; i * i * i <= n; ++i) {
+            if (n % i) continue;
+            int re = n / i;
+
+            for (int j = i; j * j <= re; ++j) {
+                if (re % j) continue;
+                int k = re / j;
+
+                ans = min(ans, 2 * (i * j + j * k + k * i));
+            }
+        }
+
+        cout << ans << '\n';
+    }
+}
+```
 
 ### Digit Counting
 
 > [UVa01225](https://onlinejudge.org/external/12/1225.pdf)、[ZeroJudge e528](https://zerojudge.tw/ShowProblem?problemid=e528)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int n;
+        cin >> n;
+        vector<int> freq(10, 0);
+
+        for (int i = 1; i <= n; ++i) {
+            int tmp = i;
+            while (tmp) {
+                ++freq[tmp % 10];
+                tmp /= 10;
+            }
+        }
+
+        for (int& i : freq) cout << i << ' ';
+        cout << '\n';
+    }
+}
+```
+
 ### Alternate Task
 
 > [UVa11728](https://onlinejudge.org/external/117/11728.pdf)、[ZeroJudge e629](https://zerojudge.tw/ShowProblem?problemid=e629)
+
+Brutal ( $O(SN^2)$ ):
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+int sol(int n) {
+    if (n == 1) return 1;
+
+    for (int i = n; i >= 1; --i) {
+        int sum = 0;
+
+        for (int j = 1; j <= i; ++j)
+            if (i % j == 0)
+                sum += j;
+
+        if (sum == n) return i;
+    }
+
+    return -1;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    for (int i = 1; cin >> n && n != 0; ++i)
+        cout << "Case " << i << ": " << sol(n) << '\n';
+}
+```
+
+Sqrt Optimize ( $O(SN \log N)$ ):
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+int sol(int n) {
+    for (int i = n; i >= 1; --i) {
+        int sum = 0;
+
+        for (int j = 1; j * j <= i; ++j) { // sqrt optimize
+            if (i % j == 0) {
+                sum += j;
+
+                if (j != i / j)
+                    sum += i / j;
+            }
+        }
+
+        if (sum == n) return i;
+    }
+
+    return -1;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    for (int i = 1; cin >> n && n != 0; ++i)
+        cout << "Case " << i << ": " << sol(n) << '\n';
+}
+```
+
+Pre-calc ( $O(S)$ ):
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+vector<int> ans(1001, -1);
+
+void init() {
+    for (int i = 1; i <= 1000; ++i) {
+        int sum = 0;
+
+        for (int j = 1; j <= i; ++j)
+            if (i % j == 0)
+                sum += j;
+
+        if (sum <= 1000)
+            ans[sum] = i;
+    }
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    init(); // Pre-calc
+
+    int n;
+    for (int i = 1; cin >> n && n != 0; ++i)
+        cout << "Case " << i << ": " << ans[n] << '\n';
+}
+```
 
 ## 二維排數
 
