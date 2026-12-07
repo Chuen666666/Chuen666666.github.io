@@ -1454,7 +1454,7 @@ signed main() {
 }
 ```
 
-Sqrt Optimize ( $O(SN \log N)$ ):
+Sqrt Optimize ( $O(SN \sqrt{N})$ ):
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1528,13 +1528,102 @@ signed main() {
 
 > [UVa00880](https://onlinejudge.org/external/8/880.pdf)、ZeroJudge：未查得對應題號
 
+Accurate but slower ( $O(\sqrt n)$, recommend ) :
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n) {
+        int k = 1;
+
+        while (n > k) {
+            n -= k;
+            ++k;
+        }
+
+        cout << k - n + 1 << '/' << n << '\n';
+    }
+}
+```
+
+Faster ( $O(1)$ ):
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n) {
+        int k = ceil((sqrtl(8.0L * n + 1) - 1) / 2);
+        n -= k * (k - 1) / 2;
+        cout << k - n + 1 << '/' << n << '\n';
+}
+}
+```
+
 ### Joana and the Odd Numbers
 
 > [UVa00913](https://onlinejudge.org/external/9/913.pdf)、[ZeroJudge d096](https://zerojudge.tw/ShowProblem?problemid=d096)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n) {
+        int k = (n + 1) / 2;
+        cout << 6 * k * k - 9 << '\n';
+    }
+}
+
+/*
+1 + 3 + 5 + ... + (2k-1) = k^2
+k = (n+1) / 2
+
+3(2k^2 - 1) - 6 = 6k^2 - 9
+*/
+```
+
 ### Ant on a Chessboard
 
 > [UVa10161](https://onlinejudge.org/external/101/10161.pdf)、[ZeroJudge c048](https://zerojudge.tw/ShowProblem?problemid=c048)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n && n != 0) {
+        int k = ceil(sqrtl(n)), // layer
+            d = n - (k * k - k + 1), // dis(pt, turning)
+            x = k - max(d, 0LL),
+            y = k + min(d, 0LL);
+
+        if (k % 2 == 0)
+            swap(x, y);
+
+        cout << x << ' ' << y << '\n';
+    }
+}
+```
 
 ### Spiral Tap
 
