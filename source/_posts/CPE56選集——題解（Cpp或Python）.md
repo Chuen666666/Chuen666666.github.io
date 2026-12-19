@@ -1923,6 +1923,39 @@ signed main() {
 
 > [UVa00642](https://onlinejudge.org/external/6/642.pdf)、ZeroJudge：未查得對應題號
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    string s;
+    unordered_map<string, vector<string>> dict;
+
+    while (cin >> s && s != "XXXXXX") {
+        string t = s;
+        sort(t.begin(), t.end());
+        dict[t].emplace_back(s);
+    }
+
+    for (auto& [k, v] : dict)
+        sort(v.begin(), v.end());
+
+    while (cin >> s && s != "XXXXXX") {
+        sort(s.begin(), s.end());
+
+        if (dict.count(s))
+            for (auto& i : dict[s])
+                cout << i << '\n';
+        else
+            cout << "NOT A VALID WORD\n";
+
+        cout << "******\n";
+    }
+}
+```
+
 ### Cool Word
 
 > [UVa12820](https://onlinejudge.org/external/128/12820.pdf)、[ZeroJudge e706](https://zerojudge.tw/ShowProblem?problemid=e706)
