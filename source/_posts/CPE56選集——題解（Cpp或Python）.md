@@ -1883,7 +1883,7 @@ signed main() {
 
 > [UVa11039](https://onlinejudge.org/external/110/11039.pdf)、[ZeroJudge d731](https://zerojudge.tw/ShowProblem?problemid=d731)
 
-```
+```cpp
 #include <bits/stdc++.h>
 using namespace std;
 
