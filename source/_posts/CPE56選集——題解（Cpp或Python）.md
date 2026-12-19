@@ -1778,6 +1778,33 @@ for _ in range(int(input())):
 
 > [UVa10327](https://onlinejudge.org/external/103/10327.pdf)、[ZeroJudge a539](https://zerojudge.tw/ShowProblem?problemid=a539)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+    
+    int n;
+    vector<int> v;
+    
+    while (cin >> n && n != 0) {
+        int cnt = 0;
+        v.resize(n);
+        for (int& i : v) cin >> i;
+        
+        for (int i = 0; i < n - 1; ++i)
+            for (int j = 0; j < n - 1; ++j)
+                if (v[j] > v[j + 1]) {
+                    swap(v[j], v[j + 1]);
+                    ++cnt;
+                }
+        
+        cout << "Minimum exchange operations : " << cnt << '\n';
+    }
+}
+```
+
 ### Shopaholic
 
 > [UVa11369](https://onlinejudge.org/external/113/11369.pdf)、[ZeroJudge d150](https://zerojudge.tw/ShowProblem?problemid=d150)
