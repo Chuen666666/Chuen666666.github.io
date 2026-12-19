@@ -1844,6 +1844,41 @@ signed main() {
 
 > [UVa11942](https://onlinejudge.org/external/119/11942.pdf)、[ZeroJudge e533](https://zerojudge.tw/ShowProblem?problemid=e533)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+vector<int> v(10);
+
+bool valid() {
+    if (v[0] < v[1]) {
+        for (int i = 2; i < 10; ++i)
+            if (v[i - 1] > v[i])
+                return false;
+        return true;
+    }
+    else {
+        for (int i = 2; i < 10; ++i)
+            if (v[i - 1] < v[i])
+                return false;
+        return true;
+    }
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    cout << "Lumberjacks:\n";
+
+    while (N--) {
+        for (int& i : v) cin >> i;
+        cout << (valid() ? "Ordered\n" : "Unordered\n");
+    }
+}
+```
+
 ### Building designing
 
 > [UVa11039](https://onlinejudge.org/external/110/11039.pdf)、[ZeroJudge d731](https://zerojudge.tw/ShowProblem?problemid=d731)
