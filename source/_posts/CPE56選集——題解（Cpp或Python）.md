@@ -1759,7 +1759,18 @@ signed main() {
 
 ### Generating Fast
 
-> [UVa10098](https://onlinejudge.org/external/100/10098.pdf)、[ZeroJudge d436](https://zerojudge.tw/ShowProblem?problemid=d436)
+> [UVa10098](https://onlinejudge.org/external/100/10098.pdf)、[ZeroJudge d436](https://zerojudge.tw/ShowProblem?problemid=d436)（本題 ZJ 測資有問題，過不了）
+
+```python
+from itertools import permutations
+
+for _ in range(int(input())):
+    ans = sorted(set(permutations(input())))
+    for i in ans:
+        print(*i, sep='')
+
+    print()
+```
 
 ## 排序處秩
 
