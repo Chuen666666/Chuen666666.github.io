@@ -1810,6 +1810,36 @@ signed main() {
 
 > [UVa11369](https://onlinejudge.org/external/113/11369.pdf)、[ZeroJudge d150](https://zerojudge.tw/ShowProblem?problemid=d150)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool cmp(int a, int b) {
+    return a > b;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int n, ans = 0;
+        cin >> n;
+        vector<int> v(n);
+
+        for (int& i : v) cin >> i;
+
+        sort(v.begin(), v.end(), cmp);
+
+        for (int i = 0; i + 2 < n; i += 3)
+            ans += v[i + 2];
+
+        cout << ans << '\n';
+    }
+}
+```
+
 ### Lumberjack Sequencing
 
 > [UVa11942](https://onlinejudge.org/external/119/11942.pdf)、[ZeroJudge e533](https://zerojudge.tw/ShowProblem?problemid=e533)
