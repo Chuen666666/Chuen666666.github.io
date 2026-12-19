@@ -1629,11 +1629,59 @@ signed main() {
 
 > [UVa10920](https://onlinejudge.org/external/109/10920.pdf)、ZeroJudge：未查得對應題號
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int sz, p;
+    while (cin >> sz >> p && p != 0 && sz != 0) {
+        int x, y,
+            k = ceil((sqrt(p) - 1) / 2), // which ring
+            mx = (2 * k + 1) * (2 * k + 1), // max num in that ring
+            d = mx - p, // dist(mx, p)
+            c = (sz + 1) / 2; // center
+
+        if (d < 2 * k) {
+            x = c + k;
+            y = c + k - d;
+        }
+        else if (d < 4 * k) {
+            x = c + k - (d - 2 * k);
+            y = c - k;
+        }
+        else if (d < 6 * k) {
+            x = c - k;
+            y = c - k + (d - 4 * k);
+        }
+        else {
+            x = c - k + (d - 6 * k);
+            y = c + k;
+        }
+
+        cout << "Line = " << y << ", column = " << x << ".\n";
+    }
+}
+```
+
 ## 排列組合
 
 ### Binomial Showdown
 
 > [UVa00530](https://onlinejudge.org/external/5/530.pdf)、[ZeroJudge c061](https://zerojudge.tw/ShowProblem?problemid=c061)
+
+```python
+from math import comb
+
+while True:
+    n, k = map(int, input().split())
+    if n == k == 0:
+        break
+    print(comb(n, k))
+```
 
 ### How do you add?
 
