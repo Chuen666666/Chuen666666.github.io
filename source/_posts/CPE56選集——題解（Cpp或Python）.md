@@ -1687,9 +1687,75 @@ while True:
 
 > [UVa10943](https://onlinejudge.org/external/109/10943.pdf)、ZeroJudge：未查得對應題號
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+
+const int MOD = 1000000;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    vector<vector<int>> dp(105, vector<int>(105, 0)); // num of ways to express j as the sum of i int
+    dp[0][0] = 1;
+
+    for (int i = 1; i <= 100; ++i) {
+        for (int j = 0; j <= 100; ++j) {
+            dp[i][j] = dp[i - 1][j];
+            if (j > 0) dp[i][j] = (dp[i][j] + dp[i][j - 1]) % MOD;
+        }
+    }
+
+    int n, k;
+    while (cin >> n >> k && (n != 0 || k != 0))
+        cout << dp[k][n] << '\n';
+}
+```
+
 ### The Hamming Distance Problem
 
 > [UVa00729](https://onlinejudge.org/external/7/729.pdf)、[ZeroJudge d790](https://zerojudge.tw/ShowProblem?problemid=d790)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+// #define int long long
+
+int n, h;
+string ans;
+
+void dfs(int pos, int cnt) {
+    if (pos == n) {
+        if (cnt == h) cout << ans << '\n';
+        return;
+    }
+
+    // 0
+    ans[pos] = '0';
+    dfs(pos + 1, cnt);
+
+    // 1
+    if (cnt < h) {
+        ans[pos] = '1';
+        dfs(pos + 1, cnt + 1);
+    }
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        cin >> n >> h;
+        ans.resize(n);
+
+        dfs(0, 0);
+        if (T) cout << '\n';
+    }
+}
+```
 
 ### Generating Fast
 
