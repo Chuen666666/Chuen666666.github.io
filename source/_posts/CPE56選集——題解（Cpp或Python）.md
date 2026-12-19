@@ -1883,6 +1883,40 @@ signed main() {
 
 > [UVa11039](https://onlinejudge.org/external/110/11039.pdf)、[ZeroJudge d731](https://zerojudge.tw/ShowProblem?problemid=d731)
 
+```
+#include <bits/stdc++.h>
+using namespace std;
+
+bool cmp(int a, int b) {
+    return abs(a) > abs(b);
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int n;
+        cin >> n;
+
+        vector<int> v(n);
+        for (int& i : v) cin >> i;
+
+        sort(v.begin(), v.end(), cmp);
+
+        int ans = 0, last = 0;
+        for (int i : v)
+            if (ans == 0 || (i > 0) != (last > 0)) {
+                ++ans;
+                last = i;
+            }
+
+        cout << ans << '\n';
+    }
+}
+```
+
 ## 集合映對
 
 ### Word Amalgamation
