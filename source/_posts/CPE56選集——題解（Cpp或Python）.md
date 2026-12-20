@@ -35,7 +35,6 @@ excerpt: CPE56 選集的 C++ 或 Python 題解
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -199,7 +198,6 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -228,7 +226,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -263,7 +260,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 const map<char, int> M = {{'A', 2}, {'B', 2}, {'C', 2}, {'D', 3}, {'E', 3}, {'F', 3}, {'G', 4}, {'H', 4}, {'I', 4},
                           {'J', 5}, {'K', 5}, {'L', 5}, {'M', 6}, {'N', 6}, {'O', 6}, {'P', 7}, {'Q', 7}, {'R', 7},
@@ -292,7 +288,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -530,7 +525,6 @@ int main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -870,7 +864,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 int n, m, K = 1;
 vector<vector<char>> g;
@@ -914,7 +907,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 const int dx[8] = {-1, -1, -1, 0, 0, 1, 1, 1},
           dy[8] = {-1, 0, 1, -1, 1, -1, 0, 1};
@@ -1032,7 +1024,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -1159,7 +1150,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 int f(int n) {
     n *= 2;
@@ -1203,7 +1193,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 struct Con {
     int id;
@@ -1356,7 +1345,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 #define INF INT_MAX
 
 signed main() {
@@ -1392,7 +1380,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -1427,7 +1414,6 @@ Brutal ( $O(SN^2)$ ):
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 int sol(int n) {
     if (n == 1) return 1;
@@ -1459,7 +1445,6 @@ Sqrt Optimize ( $O(SN \sqrt{N})$ ):
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 int sol(int n) {
     for (int i = n; i >= 1; --i) {
@@ -1494,7 +1479,6 @@ Pre-calc ( $O(S)$ ):
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 vector<int> ans(1001, -1);
 
@@ -1720,7 +1704,6 @@ signed main() {
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 int n, h;
 string ans;
@@ -1781,7 +1764,6 @@ for _ in range(int(input())):
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
-// #define int long long
 
 signed main() {
     ios::sync_with_stdio(0), cin.tie(0);
@@ -1960,11 +1942,69 @@ signed main() {
 
 > [UVa12820](https://onlinejudge.org/external/128/12820.pdf)、[ZeroJudge e706](https://zerojudge.tw/ShowProblem?problemid=e706)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool f(const string& s) {
+    map<char, int> mp;
+    for (char i : s) ++mp[i];
+
+    if (mp.size() < 2) return false;
+
+    bitset<31> b;
+    for (const auto& [ch, cnt] : mp) {
+        if (b[cnt]) return false;
+        b[cnt] = true;
+    }
+
+    return true;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N, I = 0;
+    while (cin >> N) {
+        cout << "Case " << ++I << ": ";
+
+        int ans = 0;
+        while (N--) {
+            string s;
+            cin >> s;
+            if (f(s)) ++ans;
+        }
+
+        cout << ans << '\n';
+    }
+}
+```
+
 ### Simply Subsets
 
 > [UVa00496](https://onlinejudge.org/external/4/496.pdf)、[ZeroJudge d691](https://zerojudge.tw/ShowProblem?problemid=d691)
 
-### Antiarithmetic
+```python
+while True:
+    try:
+        a = set(map(int, input().split()))
+        b = set(map(int, input().split()))
+
+        if a == b:
+            print('A equals B')
+        elif a.issubset(b):
+            print('A is a proper subset of B')
+        elif b.issubset(a):
+            print('B is a proper subset of A')
+        elif a.isdisjoint(b):
+            print('A and B are disjoint')
+        else:
+            print("I'm confused!")
+    except:
+        break
+```
+
+### Antiarithmetic?
 
 > [UVa10730](https://onlinejudge.org/external/107/10730.pdf)、ZeroJudge：未查得對應題號
 
