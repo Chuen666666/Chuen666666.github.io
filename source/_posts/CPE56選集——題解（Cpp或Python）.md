@@ -2008,20 +2008,235 @@ while True:
 
 > [UVa10730](https://onlinejudge.org/external/107/10730.pdf)、ZeroJudge：未查得對應題號
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool check(const vector<int>& v, int n) {
+    vector<int> pos(n);
+
+    for (int i = 0; i < n; ++i)
+        pos[v[i]] = i;
+
+    for (int i = 0; i < n; ++i) {
+        for (int j = i + 1; j < n; ++j) {
+            int target = 2 * v[j] - v[i];
+
+            if (target >= 0 && target < n && pos[target] > j)
+                return false;
+        }
+    }
+
+    return true;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n && n != 0) {
+        cin.ignore();
+
+        vector<int> v(n);
+        for (int& i : v) cin >> i;
+
+        cout << (check(v, n) ? "yes\n" : "no\n");
+    }
+}
+```
+
 ## 堆疊佇列
 
 ### Throwing cards away I
 
 > [UVa10935](https://onlinejudge.org/external/109/10935.pdf)、[ZeroJudge e155](https://zerojudge.tw/ShowProblem?problemid=e155)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int n;
+    while (cin >> n && n != 0) {
+        queue<int> q;
+        for (int i = 1; i <= n; ++i) q.push(i);
+
+        cout << "Discarded cards: ";
+        while (q.size() > 1) {
+            cout << q.front();
+            if (q.size() > 2) cout << ", ";
+            q.pop();
+
+            q.push(q.front());
+            q.pop();
+        }
+
+        cout << "\nRemaining card: " << q.front() << '\n';
+    }
+}
+```
+
 ### Rockabye Tobby
 
 > [UVa13190](https://onlinejudge.org/external/131/13190.pdf)、[ZeroJudge e520](https://zerojudge.tw/ShowProblem?problemid=e520)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using pii = pair<int, int>;
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    while (T--) {
+        int n, k;
+        cin >> n >> k;
+
+        vector<string> name(n);
+        vector<int> freq(n);
+        priority_queue<pii, vector<pii>, greater<pii>> pq;
+
+        for (int i = 0; i < n; ++i) {
+            cin >> name[i] >> freq[i];
+            pq.push({freq[i], i});
+        }
+
+        while (k--) {
+            auto [t, idx] = pq.top();
+            pq.pop();
+
+            cout << t << ' ' << name[idx] << '\n';
+            pq.push({t + freq[idx], idx});
+        }
+    }
+}
+```
 
 ### Parentheses Balance
 
 > [UVa00673](https://onlinejudge.org/external/6/673.pdf)、[ZeroJudge b304](https://zerojudge.tw/ShowProblem?problemid=b304)
 
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+
+bool check(const string& s) {
+    if (s.empty()) return true;
+
+    stack<char> sk;
+
+    for (const char& ch : s) {
+        if (ch == '(' || ch == '[') sk.push(ch);
+        else if (ch == ')') {
+            if (sk.empty() || sk.top() != '(') return false;
+            sk.pop();
+        }
+        else if (ch == ']') {
+            if (sk.empty() || sk.top() != '[') return false;
+            sk.pop();
+        }
+    }
+
+    return sk.empty();
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int T;
+    cin >> T;
+    cin.ignore();
+    while (T--) {
+        string s;
+        getline(cin, s);
+        cout << (check(s) ? "Yes\n" : "No\n");
+    }
+}
+```
+
 ### Crazy King
 
 > [UVa11352](https://onlinejudge.org/external/113/11352.pdf)、[ZeroJudge d191](https://zerojudge.tw/ShowProblem?problemid=d191)
+
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+using pii = pair<int, int>;
+
+const int dx[] = {-1, -1, -1, 0, 0, 1, 1, 1}, // king
+          dy[] = {-1, 0, 1, -1, 1, -1, 0, 1},
+          kx[] = {-2, -2, -1, -1, 1, 1, 2, 2}, // knight
+          ky[] = {-1, 1, -2, 2, -2, 2, -1, 1};
+
+bool valid(int x, int y, int m, int n) {
+    return x >= 0 && x < m && y >= 0 && y < n;
+}
+
+int bfs(const vector<string>& g, int m, int n, int sx, int sy) {
+    queue<pii> q;
+    vector<vector<int>> dist(m, vector<int>(n, -1));
+
+    q.push({sx, sy});
+    dist[sx][sy] = 0;
+
+    while (!q.empty()) {
+        auto [x, y] = q.front();
+        q.pop();
+
+        if (g[x][y] == 'B') return dist[x][y];
+
+        for (int d = 0; d < 8; ++d) {
+            int nx = x + dx[d], ny = y + dy[d];
+
+            if (!valid(nx, ny, m, n)) continue;
+            if (g[nx][ny] == '#' || g[nx][ny] == 'Z') continue;
+            if (dist[nx][ny] != -1) continue;
+
+            dist[nx][ny] = dist[x][y] + 1;
+            q.push({nx, ny});
+        }
+    }
+
+    return -1;
+}
+
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
+
+    int N;
+    cin >> N;
+    while (N--) {
+        int m, n, sx, sy;
+        cin >> m >> n;
+
+        vector<string> g(m);
+        for (auto& i : g) cin >> i;
+
+        for (int i = 0; i < m; ++i) {
+            for (int j = 0; j < n; ++j) {
+                if (g[i][j] == 'A') {
+                    sx = i;
+                    sy = j;
+                }
+
+                if (g[i][j] == 'Z') {
+                    for (int d = 0; d < 8; ++d) {
+                        int nx = i + kx[d], ny = j + ky[d];
+
+                        if (valid(nx, ny, m, n) && g[nx][ny] == '.')
+                            g[nx][ny] = '#';
+                    }
+                }
+            }
+        }
+
+        int ans = bfs(g, m, n, sx, sy);
+        if (ans == -1) cout << "King Peter, you can't go now!\n";
+        else cout << "Minimal possible length of a trip is " << ans << '\n';
+    }
+}
+```
