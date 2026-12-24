@@ -32,6 +32,8 @@ excerpt: CPE56 選集的 C++ 或 Python 題解
 
 > [UVa00272](https://onlinejudge.org/external/2/272.pdf)、[ZeroJudge c007](https://zerojudge.tw/ShowProblem?problemid=c007)
 
+這題應該是沒什麼難度，直接設一個 `flag` 用來記錄現在換到哪一種 quote 了即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -64,6 +66,8 @@ signed main() {
 
 > [UVa11356](https://onlinejudge.org/external/113/11356.pdf)、ZeroJudge：未查得對應題號
 
+只能說，Python 無恥但有用，尤其遇到日期題時。
+
 ```python
 from datetime import datetime, timedelta
 
@@ -79,6 +83,8 @@ for i in range(1, int(input()) + 1):
 ### Molar mass
 
 > [UVa01586](https://onlinejudge.org/external/15/1586.pdf)、[ZeroJudge m042](https://zerojudge.tw/ShowProblem?problemid=m042)
+
+這題主要難點應該在如何區分數字和英文字母，檢查數字的部分可以用內建函式 `isdigit()` 配合 `peek()`。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -116,6 +122,8 @@ signed main() {
 ### Polynomial Showdown
 
 > [UVa00392](https://onlinejudge.org/external/3/392.pdf)、[ZeroJudge c060](https://zerojudge.tw/ShowProblem?problemid=c060)
+
+這題一樣屬於是不難但麻煩的題，我喜歡把比較麻煩的功能提出來寫成函式，例如這題就很適合把「印出符合格式的式子」這一功能單拿出來寫成函式。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -164,6 +172,8 @@ int main() {
 
 > [UVa12289](https://onlinejudge.org/external/122/12289.pdf)、[ZeroJudge a466](https://zerojudge.tw/ShowProblem?problemid=a466)
 
+這題考的是如何在錯一個字母（但長度必對）的情況下，區分出「one」、「two」、「three」這三個詞。「three」最好區分了，畢竟只有它長度是 5；至於「one」，只有三個字母，相當短，我們直接暴力試這三個字母有沒有對其中兩個即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -177,16 +187,8 @@ int main() {
         string s;
         cin >> s;
         if (s.size() == 5) cout << 3 << '\n';
-        else {
-            bool one = false;
-            for (char& i : s) {
-                if (i == 'n' || i == 'e') {
-                    one = true;
-                    break;
-                }
-            }
-            cout << ((one) ? 1 : 2) << '\n';
-        }
+        else if (((s[0] == 'o') + (s[1] == 'n') + (s[2] == 'e')) > 1) cout << 1 << '\n';
+        else cout << 2 << '\n';
     }
 }
 ```
@@ -194,6 +196,8 @@ int main() {
 ### Decoding
 
 > [UVa11541](https://onlinejudge.org/external/115/11541.pdf)、[ZeroJudge e208](https://zerojudge.tw/ShowProblem?problemid=e208)
+
+和上面化學表達式那題有著異曲同工之妙，都是要區分字元和整數，不過這次我們可以選擇一個更暴力的作法，因為數字一定在前，字元在後，我們可以用 `cin` 讀整數時只會讀到非整數字元的特性，依序讀入數字和字元，再用 `string()` 來印出符合長度的字元。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -222,6 +226,8 @@ signed main() {
 ### Scrolling Sign
 
 > [UVa11576](https://onlinejudge.org/external/115/11576.pdf)、[ZeroJudge n683](https://zerojudge.tw/ShowProblem?problemid=n683)
+
+這題確實看起來複雜了不少，但其實因為資料量夠小，我們可以選擇暴力枚舉，先令答案為 $k$，後面再暴搜可以合併的部分，並扣掉長度，就是最後的答案。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -257,6 +263,8 @@ signed main() {
 
 > [UVa10921](https://onlinejudge.org/external/109/10921.pdf)、[ZeroJudge d670](https://zerojudge.tw/ShowProblem?problemid=d670)
 
+把表 Hardcore 建好之後，逐字處理即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -284,6 +292,10 @@ signed main() {
 ### Mirror Clock
 
 > [UVa11650](https://onlinejudge.org/external/116/11650.pdf)、[ZeroJudge j056](https://zerojudge.tw/ShowProblem?problemid=j056)
+
+這題看起來就比較抽象一點了，思考時大概只能用「瞪眼法」（即列一點例子出來，再觀察能不能通靈到規律），以這題為例，就可以列出幾種真實和鏡像時間的對照了。
+
+這題正確的處理方式，是先把時間轉轉換成分鐘後再進行處理，又因為時鐘每 12 小時（即 720 分鐘）循環一次，故可列出公式 $R=(720-T) \mod 720$，計算後，再把時間（小時、分鐘）還原回去即可，只要記得特別注意 0 點 = 12 點，要記得轉換。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -315,6 +327,8 @@ signed main() {
 
 > [UVa11947](https://onlinejudge.org/external/119/11947.pdf)、[ZeroJudge e680](https://zerojudge.tw/ShowProblem?problemid=e680)
 
+~~依舊老話一句，時間處理用 Python 就是不講道理。~~總之就是利用 `datetime.datetime` 以及 `datetime.timedelta` 來算出時間差後，再判斷星座即可。
+
 ```python
 from datetime import datetime, timedelta
 
@@ -340,6 +354,8 @@ for i in range(1, int(input()) + 1):
 
 > [UVa11219](https://onlinejudge.org/external/112/11219.pdf)、[ZeroJudge d041](https://zerojudge.tw/ShowProblem?problemid=d041)
 
+這題唯一要注意的就是：還沒過完完整一年時，要記得扣掉一年。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -362,7 +378,7 @@ int main() {
         }
 
         int age = y - Y;
-        if (m < M || (m == M && d < D)) age--;
+        if (m < M || (m == M && d < D)) --age;
 
         if (age > 130) cout << "Check birth date\n";
         else cout << age << '\n';
@@ -370,9 +386,11 @@ int main() {
 }
 ```
 
-### COUNTING CHAOS
+### Counting Chaos
 
 > [UVa11309](https://onlinejudge.org/external/113/11309.pdf)、[ZeroJudge d048](https://zerojudge.tw/ShowProblem?problemid=d048)
+
+在我的寫法中，已經明確拆開了「加時間」和「判斷迴文」兩種函式，主要的概念就是把「時間」換成「四位數字」後再判斷迴文比較方便，自行理解一下應該不難。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -419,6 +437,8 @@ int main() {
 
 > [UVa12468](https://onlinejudge.org/external/124/12468.pdf)、[ZeroJudge a518](https://zerojudge.tw/ShowProblem?problemid=a518)
 
+簡單來說，題目要求「從 $a$ 到 $b$ 的最短情況（$\mod 100$）」，做法上可以直接比較「直接移動」（$|a-b|$）與「沿反方向繞過循環邊界」（$100-|a-b|$）兩種情況的最小值。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -427,8 +447,10 @@ int main() {
     ios::sync_with_stdio(0), cin.tie(0);
 
     int a, b;
-    while (cin >> a >> b && (a != -1) || (b != -1))
-        cout << min(abs(a - b), min((a + 100 - b) % 100, (b + 100 - a) % 100)) << '\n';
+    while (cin >> a >> b && (a != -1 || b != -1)) {
+        int d = abs(a - b);
+        cout << min(d, 100 - d) << '\n';
+    }
 }
 ```
 
