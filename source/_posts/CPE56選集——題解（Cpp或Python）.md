@@ -458,6 +458,8 @@ int main() {
 
 > [UVa10035](https://onlinejudge.org/external/100/10035.pdf)、[ZeroJudge c014](https://zerojudge.tw/ShowProblem?problemid=c014)
 
+就暴力做逐位加法，再把有進位的次數記錄下來即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -480,7 +482,7 @@ int sol(int a, int b) {
     int ans = 0, c = 0;
     while (a || b || c) {
         if (a % 10 + b % 10 + c > 9) {
-            ans++;
+            ++ans;
             c = 1;
         }
         else c = 0;
@@ -494,16 +496,16 @@ int main() {
     ios::sync_with_stdio(0), cin.tie(0);
 
     int a, b;
-    while (cin >> a >> b) {
-        if (a == 0 && b == 0) break;
+    while (cin >> a >> b && !(a == b == 0))
         print(sol(a, b));
-    }
 }
 ```
 
 ### Is it multiple of 3?
 
 > [UVa13178](https://onlinejudge.org/external/131/13178.pdf)、[ZeroJudge e612](https://zerojudge.tw/ShowProblem?problemid=e612)
+
+先把 $1~n$ 之間的數加起來，再判斷能不能被 3 整除即可。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -520,22 +522,6 @@ signed main() {
         int ans = 0;
         for (int i = 1; i <= n; ++i) ans += i;
         cout << ((ans % 3) ? "NO\n" : "YES\n");
-    }
-}
-```
-
-```cpp
-#include <bits/stdc++.h>
-using namespace std;
-
-int main() {
-    ios::sync_with_stdio(0), cin.tie(0);
-
-    int T, n;
-    cin >> T;
-    while (T--) {
-        cin >> n;
-        cout << ((n % 3 == 1) ? "NO\n" : "YES\n");
     }
 }
 ```
