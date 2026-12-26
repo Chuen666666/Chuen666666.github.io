@@ -505,7 +505,7 @@ int main() {
 
 > [UVa13178](https://onlinejudge.org/external/131/13178.pdf)、[ZeroJudge e612](https://zerojudge.tw/ShowProblem?problemid=e612)
 
-先把 $1~n$ 之間的數加起來，再判斷能不能被 3 整除即可。
+先把 $1 \sim n$ 之間的數加起來，再判斷能不能被 3 整除即可。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -580,7 +580,7 @@ signed main() {
 
 > [UVa10699](https://onlinejudge.org/external/106/10699.pdf)、[ZeroJudge d120](https://zerojudge.tw/ShowProblem?problemid=d120)
 
-「質因數」顧名思義就是是因數的質數，我們可以把它們分開來想。質數的部分，我這裡選擇使用經典的「埃氏篩」，是一種相當高效的質數篩法（複雜度：$O(n \log\log n)$），~~會這樣寫其實是因為我還沒學會線性篩~~。而找因數，我則是比較暴力地直接搜尋 $2 ~ \sqrt n$，有一點需要注意，每當我們找到一個數 $i$ 符合質因數條件時，便可以把 $n$ 不斷除以 $i$，直到無法整除為止。
+「質因數」顧名思義就是是質數的因數，我們可以把它們分開來想。質數的部分，我這裡選擇使用經典的「埃氏篩」，是一種相當高效的質數篩法（複雜度：$O(n \log\log n)$），~~會這樣寫其實是因為我還沒學會線性篩~~。而找因數，我則是比較暴力地直接搜尋 $2 \sim \sqrt n$，有一點需要注意，每當我們找到一個數 $i$ 符合質因數條件時，便可以把 $n$ 不斷除以 $i$，直到無法整除為止。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -626,6 +626,8 @@ signed main() {
 
 > [UVa00412](https://onlinejudge.org/external/4/412.pdf)、[ZeroJudge c087](https://zerojudge.tw/ShowProblem?problemid=c087)
 
+題目看似很複雜，其實一看數值限制都不算太大，因此你可以大膽相信它的做法一定有點小暴力，我們可以直接暴力枚舉每一個元素的配對，並記錄次數（我用 `cnt_all` 計算總配對數、`cnt_p` 表示互質的數），至於怎麼判斷兩個數互質？很簡單，直接內建函式用起來，`__gcd()` 看最大公因數是否等於 1 即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -635,17 +637,15 @@ int main() {
 
     int N, cnt_all, cnt_p;
     vector<int> v;
-    while (cin >> N) {
-        if (N == 0) break;
-
+    while (cin >> N && n != 0) {
         cnt_all = cnt_p = 0;
         v.resize(N);
         for (int& i : v) cin >> i;
 
         for (int i = 0; i < N; ++i) {
             for (int j = i + 1; j < N; ++j) {
-                cnt_all++;
-                if (__gcd(v[i], v[j]) == 1) cnt_p++;
+                ++cnt_all;
+                if (__gcd(v[i], v[j]) == 1) ++cnt_p;
             }
         }
 
