@@ -705,48 +705,68 @@ int main() {
 
 因為要判斷質數，前面預處理我還是選擇採用埃氏篩，再跑過一次迴圈，把所有質數建表，預處理一共花 $O(n \log\log n)$。之後每次讀入一行東西，就先依題意把它還原成原始數字，再處理質因數分解的部分，最後依題意輸出即可。
 
-```python
-from math import isqrt
+```cpp
+#include <bits/stdc++.h>
+using namespace std;
+#define int long long
+using pii = pair<int, int>;
 
-MAXN = 32767 + 5
-prime = [True] * MAXN
-prime[0] = prime[1] = False
+const int MAXN = 32767 + 5;
+bitset<MAXN> prime;
+vector<int> primes;
 
-for i in range(2, isqrt(MAXN - 1) + 1):
-    if prime[i]:
-        for j in range(i * i, MAXN, i):
-            prime[j] = False
+void init() {
+    prime.set();
+    prime[0] = prime[1] = false;
+    
+    for (int i = 2; i * i < MAXN; ++i)
+        if (prime[i])
+            for (int j = i * i; j < MAXN; j += i)
+                prime[j] = false;
 
-primes = [i for i in range(2, MAXN) if prime[i]]
+    for (int i = 2; i < MAXN; ++i)
+        if (prime[i])
+            primes.emplace_back(i);
+}
 
-while True:
-    arr = list(map(int, input().split()))
-    if arr == [0]:
-        break
+signed main() {
+    ios::sync_with_stdio(0), cin.tie(0);
 
-    n = 1
-    for i in range(0, len(arr), 2):
-        n *= pow(arr[i], arr[i + 1])
-    n -= 1
+    init();
 
-    ans = []
-
-    for p in primes:
-        if p * p > n:
-            break
-
-        tmp = 0
-        while n % p == 0:
-            n //= p
-            tmp += 1
-
-        if tmp > 0:
-            ans.append((p, tmp))
-
-    if n > 1:
-        ans.append((n, 1))
-
-    print(*(f'{p} {e}' for p, e in reversed(ans)), sep=' ')
+    string line;
+    while (getline(cin, line) && line != "0") {
+        stringstream ss(line);
+        vector<int> v;
+        int tmp;
+        while (ss >> tmp) v.emplace_back(tmp);
+        
+        int n = 1;
+        for (size_t i = 0; i < v.size(); i += 2)
+            n *= pow(v[i], v[i + 1]);
+        --n;
+        
+        vector<pii> ans;
+        for (int p : primes) {
+            if (p * p > n) break;
+            
+            tmp = 0;
+            while (n % p == 0) {
+                n /= p;
+                ++tmp;
+            }
+            
+            if (tmp) ans.push_back({p, tmp});
+        }
+        
+        if (n > 1) ans.push_back({n, 1});
+        
+        reverse(ans.begin(), ans.end());
+        for (auto [p, e] : ans)
+            cout << p << ' ' << e << ' ';
+        cout << '\n';
+    }
+}
 ```
 
 ## 進制基底
