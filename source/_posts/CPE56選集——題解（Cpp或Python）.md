@@ -530,6 +530,14 @@ signed main() {
 
 > [UVa00275](https://onlinejudge.org/external/2/275.pdf)、[ZeroJudge c084](https://zerojudge.tw/ShowProblem?problemid=c084)
 
+如果看到這題後，就不知道如何下手的話，那你可以先用直式除法來玩幾個數字，並觀察規律。應該能觀察到幾點：
+
+1. 每次要做一個數字時，都是拿上一輪的餘數 * 10，再繼續除。
+2. 如果餘數 = 0，代表整除了。
+3. 如果餘數前面就出現，表示進入循環了。
+
+第三點大概是最難實作的，我們可以用一個 `vector` 記錄位置資訊，也就是 index 表示餘數本身，而值則是第一次出現餘數的位置，剩下的就好處理啦。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -571,6 +579,8 @@ signed main() {
 ### Count the factors
 
 > [UVa10699](https://onlinejudge.org/external/106/10699.pdf)、[ZeroJudge d120](https://zerojudge.tw/ShowProblem?problemid=d120)
+
+「質因數」顧名思義就是是因數的質數，我們可以把它們分開來想。質數的部分，我這裡選擇使用經典的「埃氏篩」，是一種相當高效的質數篩法（複雜度：$O(n \log\log n)$），~~會這樣寫其實是因為我還沒學會線性篩~~。而找因數，我則是比較暴力地直接搜尋 $2 ~ \sqrt n$，有一點需要注意，每當我們找到一個數 $i$ 符合質因數條件時，便可以把 $n$ 不斷除以 $i$，直到無法整除為止。
 
 ```cpp
 #include <bits/stdc++.h>
