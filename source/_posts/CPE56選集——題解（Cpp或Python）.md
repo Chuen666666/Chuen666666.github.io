@@ -659,6 +659,8 @@ int main() {
 
 > [UVa00993](https://onlinejudge.org/external/9/993.pdf)、[ZeroJudge d418](https://zerojudge.tw/ShowProblem?problemid=d418)
 
+雖然題目要求輸出一個自然數，不過處理上，其實我們並不需要硬用自然數處理，我們可以一個一個個位數字去試，把數字從 $9 \sim 2$ 一個個試，符合的放到 `vector` 裡，再由小到大輸出即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -701,9 +703,10 @@ int main() {
 
 > [UVa00516](https://onlinejudge.org/external/5/516.pdf)、[ZeroJudge c088](https://zerojudge.tw/ShowProblem?problemid=c088)
 
+因為要判斷質數，前面預處理我還是選擇採用埃氏篩，再跑過一次迴圈，把所有質數建表，預處理一共花 $O(n \log\log n)$。之後每次讀入一行東西，就先依題意把它還原成原始數字，再處理質因數分解的部分，最後依題意輸出即可。
+
 ```python
 from math import isqrt
-
 
 MAXN = 32767 + 5
 prime = [True] * MAXN
@@ -751,6 +754,8 @@ while True:
 ### Kibbles 'n' Bits
 
 > [UVa00446](https://onlinejudge.org/external/4/446.pdf)、[ZeroJudge d379](https://zerojudge.tw/ShowProblem?problemid=d379)
+
+理論上，這題應該寫很麻煩的進制轉換，但很可惜的，~~出題者沒想到 Python 功能可以這麼強大~~。這裡直接說幾個我用到的 Python 語法就好了，~~畢竟這題也沒什麼別的東西好講了~~，一般來說 `int()` 只會放一個引數，就是要轉換的數字，但實際上它可以放第二個引數，表示它是幾進制數字，因此輸入十六進制數就這麼解決了；而輸出 13 位二進制數的部分，則可以用 f-string 的 `013b` 來做到。
 
 ```python
 for _ in range(int(input())):
