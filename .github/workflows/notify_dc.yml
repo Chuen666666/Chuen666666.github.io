@@ -8,6 +8,9 @@ on:
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
 
+permissions:
+  contents: read
+
 jobs:
   notify:
     if: startsWith(github.event.head_commit.message, 'publish')
@@ -17,45 +20,46 @@ jobs:
         uses: actions/checkout@v7
         with:
           fetch-depth: 2
+          persist-credentials: false
 
-      - name: Get New Post Filename
-        id: get_file
+      - name: Build Discord message
         run: |
-          git config --global core.quotepath false
-          
-          NEW_POST=$(git diff --name-only HEAD^ HEAD | grep "source/_posts/" | grep ".md" | head -n 1)
-          
-          if [ -z "$NEW_POST" ]; then
-            echo "post_name=" >> $GITHUB_OUTPUT
-          else
-            POST_NAME=$(basename "$NEW_POST" .md)
-            echo "post_name=$POST_NAME" >> $GITHUB_OUTPUT
-          fi
+          python3 - <<'PY' > discord-message.json
+          import datetime
+          import json
+          import os
+          import pathlib
+          import subprocess
+          import urllib.parse
+
+          paths = subprocess.check_output([
+              'git', 'diff', '--diff-filter=AMR', '--name-only', '-z',
+              'HEAD^', 'HEAD', '--', 'source/_posts/',
+          ])
+          post = next((
+              pathlib.PurePosixPath(os.fsdecode(name)).stem
+              for name in paths.split(b'\0') if name.endswith(b'.md')
+          ), '')
+          base_url = 'https://chuen666666.github.io/'
+          role = '1011970589738664057'
+          message = {
+              'content': f'<@&{role}>\n**淳** 發布了一篇新文章！',
+              'embeds': [{
+                  'title': post or '前往 淳の神奇小網站',
+                  'url': base_url + (urllib.parse.quote(post, safe='') + '/' if post else ''),
+                  'color': 5814783,
+                  'description': '點擊上方連結閱讀全文內容',
+                  'timestamp': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+              }],
+              'allowed_mentions': {'roles': [role]},
+          }
+          print(json.dumps(message, ensure_ascii=False))
+          PY
 
       - name: Send Message to Discord
+        env:
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
         run: |
-          POST_PATH="${{ steps.get_file.outputs.post_name }}"
-          ENCODED_PATH=$(python3 -c "import urllib.parse; print(urllib.parse.quote('$POST_PATH'))")
-          
-          if [ -z "$POST_PATH" ]; then
-            FINAL_URL="https://chuen666666.github.io/"
-            DISPLAY_TITLE="前往 淳の神奇小網站"
-          else
-            FINAL_URL="https://chuen666666.github.io/$ENCODED_PATH/"
-            DISPLAY_TITLE="$POST_PATH"
-          fi
-
-          curl -H "Content-Type: application/json" \
-          -X POST \
-          -d "{
-            \"content\": \"<@&1011970589738664057>\n**淳** 發布了一篇新文章！\",
-            \"embeds\": [{
-              \"title\": \"$DISPLAY_TITLE\",
-              \"url\": \"$FINAL_URL\",
-              \"color\": 5814783,
-              \"description\": \"點擊上方連結閱讀全文內容\",
-              \"timestamp\": \"$(date -u +%Y-%m-%dT%H:%M:%SZ)\"
-            }],
-            \"allowed_mentions\": { \"roles\": [\"1011970589738664057\"] }
-          }" \
-          ${{ secrets.DISCORD_WEBHOOK }}
+          curl --fail --silent --show-error --max-time 15 \
+            --header 'Content-Type: application/json' \
+            --data-binary @discord-message.json --url "$DISCORD_WEBHOOK"
