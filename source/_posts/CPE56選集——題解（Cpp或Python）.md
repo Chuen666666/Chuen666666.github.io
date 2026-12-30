@@ -15,7 +15,7 @@ tags:
   - Python
 math: true
 mermaid: false
-hide: true
+hide: false
 date: 2026-11-11 14:00:44
 excerpt: CPE56 選集的 C++ 或 Python 題解
 ---
