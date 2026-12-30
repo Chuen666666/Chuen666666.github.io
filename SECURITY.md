@@ -29,6 +29,16 @@ Last reviewed: 2026-11-10
 - Branch protection requires the `build` check and prevents force-pushes and deletion of `main`.
 - Deployment artifacts exclude `node_modules`, the Hexo CLI, and build-time configuration objects.
 
+### December 2026 Dependency Review
+
+The npm registry returned seven advisories across `domutils` and `parse5`.
+Hexo's `htmlparser2` dependencies still require `domutils` 2.x or 3.x. `jsdom`
+requires `parse5` 7.x. Current patched releases are outside those ranges. These
+packages run while producing the static site. Keep the advisories open until
+their parent dependencies support a patched range and the generated site passes
+validation. [domutils advisory](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)
+· [parse5 advisory](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
+
 ## Re-evaluation Triggers
 
 Re-evaluate this register when any of the following occurs:
