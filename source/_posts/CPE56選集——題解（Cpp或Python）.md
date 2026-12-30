@@ -904,16 +904,19 @@ signed main() {
 
 > [UVa10189](https://onlinejudge.org/external/101/10189.pdf)、[ZeroJudge e605](https://zerojudge.tw/ShowProblem?problemid=e605)
 
+就暴力把每一位都判斷了就行。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
+
+const vector<pair<int, int>> dir = {{1, 0}, {0, 1}, {-1, 1}, {1, 1}, {-1, 0}, {0, -1}, {-1, -1}, {1, -1}};
 
 int n, m, K = 1;
 vector<vector<char>> g;
 
 int f(int x, int y) {
     int ans = 0;
-    vector<pair<int, int>> dir = {{1, 0}, {0, 1}, {-1, 1}, {1, 1}, {-1, 0}, {0, -1}, {-1, -1}, {1, -1}};
     for (auto [xx, yy] : dir) {
         if ((x + xx) >= n || (x + xx) < 0 || (y + yy) >= m || (y + yy) < 0) continue;
         if (g[x + xx][y + yy] == '*') ++ans;
@@ -946,6 +949,8 @@ signed main() {
 ### Where's Waldorf?
 
 > [UVa10010](https://onlinejudge.org/external/100/10010.pdf)、[ZeroJudge n736](https://zerojudge.tw/ShowProblem?problemid=n736)
+
+統一把字母轉大或小寫應該是不難理解，處理完後，看我解法也知道，瘋狂暴力就能把它解了。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1009,6 +1014,8 @@ signed main() {
 
 > [UVa00706](https://onlinejudge.org/external/7/706.pdf)、[ZeroJudge c135](https://zerojudge.tw/ShowProblem?problemid=c135)
 
+~~其實如果這題不知道怎麼做的話，因為 $s \in [1,10]$，硬 Hardcore 也不是不行~~。正經的解法可以把直線和橫線分開處理即可，自己列幾個字應該就能觀察到怎麼做了。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1064,6 +1071,8 @@ signed main() {
 
 > [UVa10800](https://onlinejudge.org/external/108/10800.pdf)、[ZeroJudge e633](https://zerojudge.tw/ShowProblem?problemid=e633)
 
+這題不用想著直接輸出計算後的結果。直接用變數來記錄高度，之後再用字串串接的方式來處理答案輸出就可以了。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1116,6 +1125,8 @@ signed main() {
 
 > [UVa10018](https://onlinejudge.org/external/100/10018.pdf)、[ZeroJudge c015](https://zerojudge.tw/ShowProblem?problemid=c015)
 
+這一題直接模擬規則就行了，沒有什麼優化的演算法。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1151,6 +1162,8 @@ signed main() {
 ### Die Game
 
 > [UVa10409](https://onlinejudge.org/external/104/10409.pdf)、[ZeroJudge e516](https://zerojudge.tw/ShowProblem?problemid=e516)
+
+其實這一題的寫法不止一種，不過核心就是只要記錄三個固定的骰子位置，然後再去思考每次執行四個方向命令的時候，要怎麼改變這三面的點數，就可以模擬出來了。思考上會比較困難，建議多列幾個例子，然後觀察規律。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1189,6 +1202,10 @@ signed main() {
 ### Credit Check
 
 > [UVa11743](https://onlinejudge.org/external/117/11743.pdf)、[ZeroJudge a159](https://zerojudge.tw/ShowProblem?problemid=a159)
+
+因為要一行一行處理，所以還是使用 `getline` 來做字串處理就可以了。遇到空格再跳過，然後我們可以用一個布林變數 `flag` 震盪，來達到每兩個數字才取一個的效果。
+
+每一次再用一個變來加數字本身，或者經過我們另外寫的函數 `f()` 來處理。而 `f()` 就是依照規則乘以 2 再把兩位數相加，應該不難理解。最後判斷它能不能被 10 整除即可。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1233,6 +1250,8 @@ signed main() {
 
 > [UVa10258](https://onlinejudge.org/external/102/10258.pdf)、[ZeroJudge n781](https://zerojudge.tw/ShowProblem?problemid=n781)
 
+這一題其實雖然也是規則模擬，但還算是蠻複雜的，主要是因為規則比較多，因此我們可以把各個部分拆開來處理。例如我們可以把參賽者用 `struct` 來處理，這樣子的話就比較容易處理排序的問題。然後我們可以另外再寫一個 `cmp()` 排序的 key，讓我們後面進行比較的時候更容易。最後就是依照規則來模擬，雖然很長而且很繁雜，但是慢慢看應該看得出來。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1268,19 +1287,19 @@ signed main() {
         while (getline(cin, s) && !s.empty()) {
             stringstream ss(s);
             int c, p, t;
-            char res;
+            char ans;
 
-            ss >> c >> p >> t >> res;
+            ss >> c >> p >> t >> ans;
 
             player[c].id = c;
             player[c].joined = true;
 
             if (player[c].ac[p]) continue; // already AC
 
-            if (res == 'I') {
+            if (ans == 'I') {
                 ++player[c].wa[p];
             }
-            else if (res == 'C') {
+            else if (ans == 'C') {
                 player[c].ac[p] = true;
                 ++player[c].solved;
                 player[c].penalty += t + player[c].wa[p] * 20;
@@ -1294,7 +1313,8 @@ signed main() {
 
         sort(rk.begin(), rk.end(), cmp);
 
-        for (const auto& i : rk) cout << i.id << ' ' << i.solved << ' ' << i.penalty << '\n';
+        for (const auto& i : rk)
+            cout << i.id << ' ' << i.solved << ' ' << i.penalty << '\n';
         cout << '\n';
     }
 }
@@ -1305,6 +1325,12 @@ signed main() {
 ### Points in Figures: Rectangles, Circles, and Triangles
 
 > [UVa00478](https://onlinejudge.org/external/4/478.pdf)、[ZeroJudge d094](https://zerojudge.tw/ShowProblem?problemid=d094)
+
+這題的重點在於 `inside()` 函式，這個函式分別處理了矩形、圓形和三角形三種情況：
+
+1. 矩形：很好理解，直接比較 $x$、$y$ 軸就知道在不在圖形內了。
+2. 圓形：可以看 $x^2+y^2$ 有沒有在 $r^2$ 內，因為圓形的方程式就是 $x^2+y^2=r^2$，小於則代表在圖形內。
+3. 三角形：比較難判斷。我們可以先建立一個 `cross()` function 來計算外積，分別計算三邊對 $P(x, y)$ 的外積。最後判斷是否全大於等於 0 或都小於等於 0（為了避免浮點數誤差，這裡使用的是 `EPS` 而不是 0），是的話就代表在三角形內。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1385,6 +1411,12 @@ signed main() {
 
 > [UVa10365](https://onlinejudge.org/external/103/10365.pdf)、[ZeroJudge r579](https://zerojudge.tw/ShowProblem?problemid=r579)
 
+若長、寬、高為 $a$、$b$、$c$，則 $a \times b \times c = n$，而這題求的表面積 $S = 2 (ab + ac + bc)$。我們要找的就是 $S$ 的最小值，因此我們可以暴力枚舉長度 $a$ 和寬度 $b$。
+
+再來，如果 $n$ 能被 $ab$ 整除，就可以算出高度 $c$，如此我們就可以省下一層迴圈。如果暴力枚舉三層迴圈的話，因為 $n \le 1000$，$O(n^3)$ 會爆掉，因此我們勢必要用數學的方法計算出第三層迴圈的東西。
+
+我們剛剛提到的解法，只要 $O(n^2)$ 就可以 AC 了。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1420,6 +1452,8 @@ signed main() {
 
 > [UVa01225](https://onlinejudge.org/external/12/1225.pdf)、[ZeroJudge e528](https://zerojudge.tw/ShowProblem?problemid=e528)
 
+這題難度沒有很高，只需要建立一個 `freq` 記錄頻率的陣列，分別記錄 0 到 10 出現的次數，然後再一個個處理即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1452,7 +1486,7 @@ signed main() {
 
 > [UVa11728](https://onlinejudge.org/external/117/11728.pdf)、[ZeroJudge e629](https://zerojudge.tw/ShowProblem?problemid=e629)
 
-Brutal ( $O(SN^2)$ ):
+這題其實因為數字夠小的關係，因此直接暴力就可以通過了，如下（$O(SN^2)$）：
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1483,7 +1517,7 @@ signed main() {
 }
 ```
 
-Sqrt Optimize ( $O(SN \sqrt{N})$ ):
+如果要做初步優化的話，我們可以做一個根號優化。跟剛才暴力唯一的改動，就是我註解寫的「Sqrt Optimize」那裡，其他地方基本一致（$O(SN \sqrt{N})$）：
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1517,7 +1551,7 @@ signed main() {
 }
 ```
 
-Pre-calc ( $O(S)$ ):
+由於 $S \le 1000$，因此最佳解應該是，我們可以先做預處理，這樣就可以直接把時間壓到 $O(S)$：
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1555,7 +1589,9 @@ signed main() {
 
 > [UVa00880](https://onlinejudge.org/external/8/880.pdf)、ZeroJudge：未查得對應題號
 
-Accurate but slower ( $O(\sqrt n)$, recommend ) :
+可以先列幾組數值出來，可以發現第一組有一個分數，第二組有兩個分數，第 $k$ 組有 $k$ 個分數，而且每一組的分子分母相加都等於 $k+1$。
+
+因此也就有了我們第一種解法：直接使用一個 `while` 迴圈來找答案。$k$ 表示所在的組別，而 $n$ 代表要找的分數編號，於是這樣搜尋的時間複雜度就是 $O(\sqrt n)$。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1579,7 +1615,13 @@ signed main() {
 }
 ```
 
-Faster ( $O(1)$ ):
+這題其實也有數學的公式解，也就是 $O(1)$ 解。
+
+它的思路是：因為前 $k$ 組是 $1 + 2 + 3 + \cdots + k$，等差級數公式 $S = \frac{k(k + 1)}{2}$。找到最小的 $k$，使得 $\frac{k(k + 1)}{2} \ge n$。移項就得到 $k^2 + k - 2n \ge 0$。於是，要找到符合條件的最小整數 $k$，就等於$\left\lceil \frac{\sqrt{8n + 1} - 1}{2} \right\rceil$。
+
+分子分母跟第一種一樣：分母等於 $n$，分子等於 $k - n + 1$。
+
+雖然這種做法是用數學導出的 $O(1)$ 解，比 $O(\sqrt n)$ 快不少，不過它需要數學推導，且平方根可能有浮點數誤差，不一定有辦法得到最標準的答案（此題可 AC）。新手如果要學習，還是推薦理解第一種寫法。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1602,6 +1644,16 @@ signed main() {
 
 > [UVa00913](https://onlinejudge.org/external/9/913.pdf)、[ZeroJudge d096](https://zerojudge.tw/ShowProblem?problemid=d096)
 
+我們現在觀察題目，每一列會依照遞增方式排列：第一列有 1 個奇數，第二列 2 個奇數，因此第 $k$ 列有 $k$ 個奇數。而題目給的 $n$ 表示要找到的列相關參數，因此我該先求出 $k$。
+
+先觀察每一列的奇數數量：$1,2,3,4,\dots,k$。前 $k$ 列共有 $1 + 2 + 3 + \dots + k$，用等差級數公式 $S = \frac{k(k + 1)}{2}$。
+
+但這題的輸入 $n$ 是用來表示奇數排列中的位置參數，我們可以得到 $k = \frac{n + 1}{2}$。
+
+最後我們要求出第 $k$ 列最後一個奇數。由於 $1 + 3 + 5 + \dots + (2k - 1) = k^2$，因此前 $k$ 個奇數的總和是 $k^2$。在此題的排序中，第 $k$ 列最後一個奇數就是 $2k^2 - 1$。
+
+由於最後一個是 $2k^2 - 1$，那最後三個奇數分別就是 $2k^2 - 1$、$2k^2 - 3$ 和 $2k^2 - 5$。相加之後就得到 $S = (2k^2 - 1) + (2k^2 - 3) + (2k^2 - 5) = 6k^2 - 9$，就是我們最後的答案了。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1616,18 +1668,62 @@ signed main() {
         cout << 6 * k * k - 9 << '\n';
     }
 }
-
-/*
-1 + 3 + 5 + ... + (2k-1) = k^2
-k = (n+1) / 2
-
-3(2k^2 - 1) - 6 = 6k^2 - 9
-*/
 ```
 
 ### Ant on a Chessboard
 
 > [UVa10161](https://onlinejudge.org/external/101/10161.pdf)、[ZeroJudge c048](https://zerojudge.tw/ShowProblem?problemid=c048)
+
+這題看起來應該是蠻困難的，應該有很多人第一時間會想要直接暴力建圖，然後用搜尋的。但是由於題目給了 $n \le 2 * 10^9$，因此不太可能是用建表的方式來處理，一定會 TLE。
+
+那要怎麼做呢？如果看不出規律，我們可以先列一張表格，多列幾個 $n$ 來觀察座標：
+
+| $n$ | $(x, y)$ |
+| ---: | :---: |
+| 1 | (1, 1) |
+| 2 | (1, 2) |
+| 3 | (2, 2) |
+| 4 | (2, 1) |
+| 5 | (3, 1) |
+| 6 | (3, 2) |
+| 7 | (3, 3) |
+| 8 | (2, 3) |
+| 9 | (1, 3) |
+| 10 | (1, 4) |
+| 11 | (2, 4) |
+| 12 | (3, 4) |
+| 13 | (4, 4) |
+
+可以發現每一圈最大的數字都是完全平方數，而且移動方向會交替。也就是當圈數 $k$ 和最大數字列成表格：
+
+• k = 1：最大數字 1
+• k = 2：最大數字 4
+• k = 3：最大數字 9
+• k = 4：最大數字 16
+• k = 5：最大數字 25
+
+最大數字就是 $k^2$。因此只要找到最小的 $k$ 使得 $k^2 \ge n$，就知道數字 $n$ 位於哪一層，也就是 $k = \left\lceil \sqrt{n} \right\rceil$。
+
+第二步要找出轉折點。我們一樣列表格看 $k$ 和轉折點數字：
+
+| $k$ | 轉折點數字 |
+| ---: | ---: |
+| 1 | 1 |
+| 2 | 3 |
+| 3 | 7 |
+| 4 | 13 |
+| 5 | 21 |
+
+可以發現轉折點公式是 $k^2 - k + 1$。設 $d$ 代表數字 $n$ 距離轉折點有幾格的距離。
+
+再來是計算 $x$ 和 $y$，我們要看 $d$ 是正的還是負的：
+
+- 計算 $x$：如果 $d > 0$，就要讓 $x$ 減少；$d \le 0$，$x$ 就保持是 $k$
+- 計算 $y$：如果 $d < 0$，就讓 $y$ 減少；$d \ge 0$，$y$ 就保持為 $k$
+
+於是就可以根據數字距離轉折點的位置算出座標。
+
+但最後還有一步，要判斷奇偶決定是否交換座標。因為螺旋排序方向會隨著圈數奇偶交替，觀察可以發現，偶數圈時應該要交換 $x$、$y$ 才會符合規定。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1655,6 +1751,26 @@ signed main() {
 ### Spiral Tap
 
 > [UVa10920](https://onlinejudge.org/external/109/10920.pdf)、ZeroJudge：未查得對應題號
+
+這一題的題目是要找出數字 $p$ 所在的位置。題目中的座標從 $1$ 開始，因此 $c = \frac{sz + 1}{2}$，中心座標為 $(c, c)$。
+
+我們先觀察每一圈的環：
+
+| 圈數 | 邊長 | 最大數字 |
+| ---: | ---: | ---: |
+| 0 | 1 | 1 |
+| 1 | 3 | 9 |
+| 2 | 5 | 25 |
+| 3 | 7 | 49 |
+
+因此，假設目前在第 $k$ 環，則該環的邊長就是 $2k + 1$，最大數字 $mx = (2k + 1)^2$。而 $k$ 又可以透過公式 $k = \left\lceil \frac{\sqrt p - 1}{2} \right\rceil$ 來取得。
+
+由於每一圈的最大數字都在右上角，若這一圈的最大數字是 $mx$，而我們要找 $p$，那麼兩者的差值 $d = mx - p$，代表從右上角開始沿著螺旋排序方向走到 $p$ 的距離。因為邊長是 $2k + 1$，所以每條邊除了轉角外都有 $2k$ 個移動單位，可以根據 $d$ 的範圍判斷 $p$ 的所在位置：
+
+- 當 $0 \le d \le 2k$ 時：欄固定為 $x = c + k$，列則是隨著 $d$ 增加而往下，$y = c + k - d$
+- 當 $2k \le d < 4k$ 時：列固定在最下方，$y = c - k$，欄則是往左邊移動，$x = c + k - (d - 2k)$
+- 當 $4k \le d < 6k$ 時：欄固定在最左邊，$x = c - k$，列則是往上移動，$y = c - k + (d - 4k)$
+- 當 $6k \le d \le 8k$ 時：列固定在最上方，$y = c + k$，欄則是往右移動，$x = c - k + (d - 6k)$
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1700,6 +1816,8 @@ signed main() {
 
 > [UVa00530](https://onlinejudge.org/external/5/530.pdf)、[ZeroJudge c061](https://zerojudge.tw/ShowProblem?problemid=c061)
 
+這一題原本應該是想要考各種優化 $\binom{n}{k}$ 算法的題，~~但出題者大概又忘了 Python 是多麼賤的東西了~~，總之，Python 套件秒了。
+
 ```python
 from math import comb
 
@@ -1713,6 +1831,17 @@ while True:
 ### How do you add?
 
 > [UVa10943](https://onlinejudge.org/external/109/10943.pdf)、ZeroJudge：未查得對應題號
+
+這題可以使用二維 DP 來解。
+
+- 定義：$DP[i][j]$ 代表將整數 $j$ 分成 $i$ 個非負整數相加總共有幾種方法。
+- 初始狀態：當只有 0 個數字時，且總和也是 0 的時候，只有一種方法，因此定義 $DP[0][0]=1$。此外，$DP[0][j]=0(j>0)$，因為沒有任何數字可能湊出大於 0 的總和。
+- 轉移式：考慮如何計算 $DP[i][j]$，我們可以根據最後一個數字是否為 0 分成兩種情況。
+  1. 若第一個數字是 0，那麼前面 $i-1$ 個數字必須湊出 $j$，因此 $DP[i-1][j]$。
+  2. 最後一個數字至少為 1 的話，我們可以先從總和 $j$ 扣掉 1，剩下的問題就變成將 $j-1$ 分成 $i$ 個非負整數，因此 $DP[i][j-1]$
+    兩種情況相加，就得到完整的轉移式 $DP[i][j]=DP[i-1][j]+DP[i][j-1]$
+- 計算順序：因為轉移式用到了上一列跟上一列左邊的資料，因此就是 $i$ 從小到大，$j$ 從小到大這樣計算。
+- 大小：$N$ 跟 $K$ 最大的是 100，因此我們建立到 $DP[105][105]$ 就可以了。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1743,6 +1872,10 @@ signed main() {
 ### The Hamming Distance Problem
 
 > [UVa00729](https://onlinejudge.org/external/7/729.pdf)、[ZeroJudge d790](https://zerojudge.tw/ShowProblem?problemid=d790)
+
+這一題是一個很經典的若 $n$ 固定就是一共有幾層回圈的枚舉題，但因為 $n$ 不確定，因此我們就可以想到用 DFS 來進行搜尋。若我們搜尋順序是先搜 0 再搜 1，就可以直接符合條件，不需要再另外進行排序。
+
+另外，我們還可以加入一個剪枝的技巧：因為我們的 DFS 定義了 $cnt$ 來計算 1 的數量。題目要求恰好有 $h$ 個 1，所以當 $cnt<h$ 時才有必要選擇 1。這種剪枝可以避免產生超過 $h$ 個 1 的無效狀態。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1787,6 +1920,8 @@ signed main() {
 
 > [UVa10098](https://onlinejudge.org/external/100/10098.pdf)、[ZeroJudge d436](https://zerojudge.tw/ShowProblem?problemid=d436)（本題 ZJ 測資有問題，過不了）
 
+這題原本應該是希望我們模擬所有的情況，然後排除重複的，或者在枚舉的時候排除。但這裡我們可以直接選擇使用 Python 的套件。Python 的 `itertools` 底下有 `permutations`。我們可以直接用 `permutations` 把所有可能都舉出來，再用 `set` 來進行排除重複。最後用 `sorted()` 直接把它轉成排序好的清單，然後再照順序輸出即可。
+
 ```python
 from itertools import permutations
 
@@ -1803,6 +1938,8 @@ for _ in range(int(input())):
 ### Flip Sort
 
 > [UVa10327](https://onlinejudge.org/external/103/10327.pdf)、[ZeroJudge a539](https://zerojudge.tw/ShowProblem?problemid=a539)
+
+這題應該是枚舉題裡面算簡單的題目，只需要自己實作 bubble sort 之後，在每一次交換的時候把 `cnt` 加一就可以了。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1834,6 +1971,8 @@ signed main() {
 ### Shopaholic
 
 > [UVa11369](https://onlinejudge.org/external/113/11369.pdf)、[ZeroJudge d150](https://zerojudge.tw/ShowProblem?problemid=d150)
+
+這題直接排序之後再做 Greedy 就可以了。每次我們就從最貴的開始，然後每三個一組，挑最便宜的那個算進省下來的錢，最後的輸出就會是最佳解。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1868,6 +2007,8 @@ signed main() {
 ### Lumberjack Sequencing
 
 > [UVa11942](https://onlinejudge.org/external/119/11942.pdf)、[ZeroJudge e533](https://zerojudge.tw/ShowProblem?problemid=e533)
+
+這一題很簡單的思路就是：我們直接檢查第 0 個和第 1 個元素的大小關係，再依序往下檢查剩下的元素是否是符合遞增或遞減排序即可。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1907,6 +2048,16 @@ signed main() {
 ### Building designing
 
 > [UVa11039](https://onlinejudge.org/external/110/11039.pdf)、[ZeroJudge d731](https://zerojudge.tw/ShowProblem?problemid=d731)
+
+這題可以使用 Greedy 搭配排序解決。
+
+按照樓層距離地面的遠近排序，接著依序選擇正負號交替的柱子。我們希望從離地面最遠的樓層開始選擇，並且讓選擇的樓層逐漸接近地面，因此可以按照絕對值由大到小排序，再透過 `sort()` 排序。
+
+排序完成後，我們只需要從頭開始掃描，使用兩個變數 `ans`（目前選擇了幾根柱子）和 `last`（上一根被選擇的柱子）。每次遇到新的數字時，判斷是否符合以下條件：
+
+- 若還沒有選擇任何柱子，選
+- 若目前數字與上一根柱子的正負號不同，選
+- 若正負號相同，跳過
 
 ```cpp
 #include <bits/stdc++.h>
@@ -1948,6 +2099,8 @@ signed main() {
 
 > [UVa00642](https://onlinejudge.org/external/6/642.pdf)、ZeroJudge：未查得對應題號
 
+這題的重點應該很明顯就能看出：如果兩個單字經過排序後完全相同，就代表它們包含相同的字母。為了查詢速度，我們可以考慮使用 `unordered_map`，以排序後的字作為 key、原字為 value，剩下的就好處理啦。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -1984,6 +2137,8 @@ signed main() {
 ### Cool Word
 
 > [UVa12820](https://onlinejudge.org/external/128/12820.pdf)、[ZeroJudge e706](https://zerojudge.tw/ShowProblem?problemid=e706)
+
+這題可以使用 `map` 統計每個字母出現的次數，再利用 `bitset` 判斷是否有重複的出現次數。比較容易看不懂的地方應該是 `bitset` 的定義，因為題目要求出現次數不能一樣，因此可以用 `bitset` index 表示數字本身，而值就是是否出現過，剩下就好理解啦。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -2027,6 +2182,8 @@ signed main() {
 
 > [UVa00496](https://onlinejudge.org/external/4/496.pdf)、[ZeroJudge d691](https://zerojudge.tw/ShowProblem?problemid=d691)
 
+~~怎麼說呢，怎麼又剛好都是 Python 的內建功能了啊？~~
+
 ```python
 while True:
     try:
@@ -2050,6 +2207,10 @@ while True:
 ### Antiarithmetic?
 
 > [UVa10730](https://onlinejudge.org/external/107/10730.pdf)、ZeroJudge：未查得對應題號
+
+這題要理解上是略略有點困難的，我們一步步想。首先，何為等差數列？若存在三個 index $i,j,k$，則定義上就是 $v[j]-v[i]=v[k]-v[j]$，移項就得到 $v[i]+v[k]=2v[j]$。但若直接枚舉三個 index，絕對會吃 TLE，因此我們可以試著能不能省掉最內層迴圈。
+
+為了只用算的就算出最後一個 index，我們需要先建一個位置表 $pos$，定義 $pos[x]=x在原排列中的位置$。表建好後，就可以先枚舉 $i$ 和 $j$，它們表示的數字是 $a=v[i],b=v[j]$。現在，我們要判斷是否存在數字 $c$ 使得 $a,b,c$ 為等差，那也就是存不存在 $c=2b-a$，換回原本的變數名，就是 $target = 2v[j]-v[i]$，最後還得確認 $target \in [0,n)$ 以及 $pos[target]>j$（因為 $i<j<k$）。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -2094,6 +2255,8 @@ signed main() {
 
 > [UVa10935](https://onlinejudge.org/external/109/10935.pdf)、[ZeroJudge e155](https://zerojudge.tw/ShowProblem?problemid=e155)
 
+這題應該還蠻容易理解的，按題目說的用 `queue` 來模擬即可。
+
 ```cpp
 #include <bits/stdc++.h>
 using namespace std;
@@ -2124,6 +2287,8 @@ signed main() {
 ### Rockabye Tobby
 
 > [UVa13190](https://onlinejudge.org/external/131/13190.pdf)、[ZeroJudge e520](https://zerojudge.tw/ShowProblem?problemid=e520)
+
+這題可以使用最小堆來處理，並用 `pair<int, int>` 來存值（最小堆會自動優先比 `first` 再比 `second`，因此可以把 `pair` 存成 `{下一次發生的時間, 名字在陣列中的索引}`）。每一次的處理就是：先將堆頂項拿出來、輸出、再加上週期時間後放回堆內。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -2162,6 +2327,8 @@ signed main() {
 ### Parentheses Balance
 
 > [UVa00673](https://onlinejudge.org/external/6/673.pdf)、[ZeroJudge b304](https://zerojudge.tw/ShowProblem?problemid=b304)
+
+這是一題相當經典的括號配對題，很直觀的想法便是：利用 `stack` 來存左括號，並在遇到右括號時，看 `stack` 頂是否能配對，若可以的話，就從 `stack` 移除該項，否則表示配對失敗，直接結束。最後若全配對成功，`stack` 應為空，因此最後還得再判斷一次 `stack` 是否空即可。
 
 ```cpp
 #include <bits/stdc++.h>
@@ -2204,6 +2371,12 @@ signed main() {
 ### Crazy King
 
 > [UVa11352](https://onlinejudge.org/external/113/11352.pdf)、[ZeroJudge d191](https://zerojudge.tw/ShowProblem?problemid=d191)
+
+一看到這題要求的是「圖上的最短路」，並且無權，那麼應該直覺就可以想到 BFS，難點應該在怎麼處理騎士的攻擊。
+
+我們可以把騎士的攻擊範圍先預處理好，直接把圖中騎士的攻擊範圍標成 `#`，表示國王不能走（注意只能覆蓋 `.`，不能覆蓋 `A`、`B`、`Z`）。
+
+之後就是八方向的 BFS，利用 `dist` 記錄距離（預設 `-1` 表示未走過），並在到達目的地時直接 `return dist[x][y]`，而如果 BFS 完都找不到出口，就是無解，`return -1` 表示找不到。
 
 ```cpp
 #include <bits/stdc++.h>
