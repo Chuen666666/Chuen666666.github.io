@@ -1,59 +1,43 @@
-# Dependency Security and Accepted Risks
+# Dependency security
 
-Last reviewed: 2026-11-10
+Last reviewed: 2027-01-02
 
-## Policy
+## Build boundary
 
-- Use `package-lock.json` and `npm ci` to reproduce the GitHub Pages build environment.
-- GitHub Dependabot checks npm and GitHub Actions weekly. Vulnerability alerts and automated security updates are enabled.
-- Do not use `npm audit fix --force` or major-version downgrades merely to report zero findings.
-- A patched dependency set must pass a clean installation, Hexo clean/build, and generated-artifact checks before an accepted risk is closed.
+Hexo processes source posts, theme templates, and configuration during
+the build. GitHub Pages serves static files, not the Node.js parsers.
+Keep deployment permissions in the Pages job on main only. Review new
+inputs to the build, including contributions and imported feeds.
 
-## Risk Snapshot on 2026-11-10
+## Parser upgrades
 
-`npm audit` reported 9 low-severity affected package nodes. All nine originate from one root advisory propagating through the Hexo dependency tree; they are not nine unrelated vulnerabilities.
+The January 2027 lockfile resolves the seven December Dependabot alerts
+and a further npm audit finding. The overrides in `package.json` upgrade
+the consumers of the affected libraries, not the libraries in isolation:
 
-### deepmerge Prototype Poisoning
+- `hexo-util` uses `htmlparser2` 12 with `domutils` 4.2.0. This addresses
+  excessive work in [subset removal](https://github.com/advisories/GHSA-42h4-gpjh-8xhf),
+  [position comparisons](https://github.com/advisories/GHSA-pvqx-4ghw-x6gp),
+  [search](https://github.com/advisories/GHSA-qx47-vpjg-465w), and
+  [feed parsing](https://github.com/advisories/GHSA-67qx-9g9r-35qr), plus
+  stack overflows in [lookups](https://github.com/advisories/GHSA-5pwf-qwq7-cwxj)
+  and [text extraction](https://github.com/advisories/GHSA-f3vc-4w2g-4762).
+- `hexo-renderer-marked` uses `jsdom` 31.3.0 with `parse5` 8.1.1 to fix
+  [surrogate handling](https://github.com/advisories/GHSA-wp8c-jm64-5g84).
+  Use Node.js 24.15+ on the 24.x line or Node.js 26+.
+- The lockfile selects `js-yaml` 4.4.1 for the
+  [resource consumption advisory](https://github.com/advisories/GHSA-2xrw-5p2q-h55j).
 
-- Advisory: [GHSA-gcqx-w48m-w2h4](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)
-- Root package: `deepmerge` versions 4.2.0 through 4.3.1.
-- Dependency path: `deepmerge` through `hexo-util` and `hexo-fs` into Hexo, its CLI, deployer, feed generator, sitemap generator, and Markdown renderer.
-- Impact: `mergeObject()` may poison the prototype of its returned object when it processes a crafted object.
-- Production boundary: These Node packages execute only while GitHub Actions builds the static site. GitHub Pages serves generated HTML, CSS, JavaScript, and media; it does not run Hexo or deepmerge for visitor requests.
-- Status: Temporarily accepted. The audit-suggested paths downgrade Hexo 8 or related plugins to older major versions, and no patched deepmerge version is currently available for a direct override.
+The earlier [deepmerge advisory](https://github.com/advisories/GHSA-gcqx-w48m-w2h4)
+was withdrawn. It is not an accepted exception.
 
-## Existing Mitigations
+## Maintenance
 
-- Posts, configuration, and the theme come from the protected repository. Visitors cannot submit runtime objects to Hexo's merge process.
-- Pull requests perform build validation only. GitHub Pages deployment occurs only from protected `main`.
-- Branch protection requires the `build` check and prevents force-pushes and deletion of `main`.
-- Deployment artifacts exclude `node_modules`, the Hexo CLI, and build-time configuration objects.
+Keep weekly Dependabot checks for npm and GitHub Actions. Revisit the
+overrides on upstream releases and remove them when a clean install
+resolves patched dependencies without them. Prefer upgrading and adapting
+callers to downgrading or forcing audit fixes.
 
-### December 2026 Dependency Review
-
-The npm registry returned seven advisories across `domutils` and `parse5`.
-Hexo's `htmlparser2` dependencies still require `domutils` 2.x or 3.x. `jsdom`
-requires `parse5` 7.x. Current patched releases are outside those ranges. These
-packages run while producing the static site. Keep the advisories open until
-their parent dependencies support a patched range and the generated site passes
-validation. [domutils advisory](https://github.com/advisories/GHSA-42h4-gpjh-8xhf)
-· [parse5 advisory](https://github.com/advisories/GHSA-wp8c-jm64-5g84)
-
-## Re-evaluation Triggers
-
-Re-evaluate this register when any of the following occurs:
-
-- deepmerge or the Hexo dependency tree publishes a compatible fix that does not require a downgrade.
-- Dependabot opens a corresponding security-update pull request.
-- The build starts processing untrusted content or configuration from outside the repository.
-- The advisory severity increases, or a new high or critical advisory appears.
-- Hexo, the theme, a renderer, a deployer, or the GitHub Pages workflow receives a major update.
-
-Run the following validation during re-evaluation:
-
-```bash
-npm ci
-npm audit --json
-npm run clean
-npm run build
-```
+Run `npm ci`, `npm audit`, `npm run clean`, and `npm run build`. Check
+generated article text, headings, links, tables of contents, Atom feed,
+search index, and sitemap before deploying parser updates.

@@ -19,7 +19,7 @@
 
 ### 環境需求
 
-- [Node.js](https://nodejs.org/) 24（與 GitHub Actions 使用的版本一致）
+- [Node.js](https://nodejs.org/) 24.15.0 以上的 24.x（與 GitHub Actions 一致），或 26 以上
 - npm
 - Git
 

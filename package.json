@@ -2,6 +2,9 @@
   "name": "hexo-site",
   "version": "0.0.0",
   "private": true,
+  "engines": {
+    "node": "^24.15.0 || >=26.0.0"
+  },
   "scripts": {
     "build": "hexo generate",
     "clean": "hexo clean",
@@ -34,6 +37,12 @@
     "axios": "^1.16.1",
     "braces": "^3.0.3",
     "cross-spawn": "^7.1.2",
+    "hexo-renderer-marked": {
+      "jsdom": "31.3.0"
+    },
+    "hexo-util": {
+      "htmlparser2": "12.0.0"
+    },
     "highlight.js": "11.13.0",
     "micromatch": "^4.0.8",
     "striptags": "^3.2.0"
